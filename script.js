@@ -288,8 +288,7 @@ function bindEvents() {
     music.muted = false;
   });
 
-  // Skip intro button
-  document.getElementById("skipIntroBtn").addEventListener("click", showWelcomeContent);
+  
   // Music toggle
   getmusicbtn.addEventListener("click", toggleMusic);
 

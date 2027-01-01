@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, My Love! 💜</title>
+  <!-- Cute, Soft & Romantic Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="modal-overlay" id="startGate">
+    <button class="btn btn-primary pulse" id="gateBtn" type="button">Tap to open 💌</button>
+  </div>
+
+  <!-- Animated Floating Background Decorations -->
+  <div class="bg-decorations" id="bgDecorations" aria-hidden="true"></div>
+  <!-- Canvas for Confetti Celebration -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Music Toggle Button (Feature #1) -->
+  <button class="music-btn" id="musicBtn" title="Toggle Music" aria-label="Toggle Background Music">
+    <span class="vinyl-icon" id="vinylIcon">🎵</span>
+    <span class="music-label" id="musicLabel">Off</span>
+  </button>
+  <audio id="bgMusic" autoplay loop preload="auto">
+    <source src="assets/balckbean.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Subtle Heart Trail Progress Indicator -->
+  <nav class="progress-trail" id="progressTrail" aria-label="Journey Progress">
+    <span class="trail-heart active" data-step="0">♥</span>
+    <span class="trail-line"></span>
+    <span class="trail-heart" data-step="1">♥</span>
+    <span class="trail-line"></span>
+    <span class="trail-heart" data-step="2">♥</span>
+    <span class="trail-line"></span>
+    <span class="trail-heart" data-step="3">♥</span>
+    <span class="trail-line"></span>
+    <span class="trail-heart" data-step="4">♥</span>
+    <span class="trail-line"></span>
+    <span class="trail-heart" data-step="5">♥</span>
+    <span class="trail-line"></span>
+    <span class="trail-heart" data-step="6">♥</span>
+  </nav>
+
+  <!-- Main App Container -->
+  <main class="app-wrapper">
+    <!-- Cute Companion Mascot (Feature #8) -->
+    <div class="mascot-badge" id="mascotBadge">
+      <div class="mascot-avatar" id="mascotAvatar">🐱</div>
+      <div class="mascot-bubble" id="mascotBubble">Hi cutiee! Ready for a surprise?</div>
+    </div>
+
+    <!-- STEP 0: WELCOME SCREEN WITH CINEMATIC 1-2-3 INTRO -->
+    <section class="card step active" id="step-0">
+      <!-- Intro Sequence: 1 -> 2 -> 3 -> Happy Birthday -> Eh Doh Lay Pan -->
+      <div class="intro-stage" id="introStage" aria-live="polite">
+        <div class="intro-word" id="introWord">1</div>
+        <button class="btn btn-ghost intro-skip" id="skipIntroBtn" type="button">Skip Intro ⏭</button>
+      </div>
+
+      <!-- Main Welcome Content (Appears after intro finishes) -->
+      <div class="welcome-content hidden" id="welcomeContent">
+        <div class="cute-tag">✨ Special Delivery ✨</div>
+        <img class="her-photo" src="assets/her.jpg" alt="My girlfriend" />
+        <h1 class="title-script">Happy Birthday,<br /><span id="herNameDisplay">My Love</span>!</h1>
+        <!-- <p class="subtitle">I made a tiny magical world just for you. Unlock each chapter to discover all your birthday surprises. 💕</p> -->
+
+        <!-- Live Time Together Counter (Feature #3) -->
+        <div class="counter-box">
+          <p class="counter-label">Every second with you since we started 💗</p>
+          <div class="counter-grid">
+            <div class="counter-item"><span id="cntDays">0</span><small>Days</small></div>
+            <div class="counter-item"><span id="cntHours">0</span><small>Hours</small></div>
+            <div class="counter-item"><span id="cntMins">0</span><small>Mins</small></div>
+            <div class="counter-item"><span id="cntSecs">0</span><small>Secs</small></div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary pulse" id="startBtn">Open Gift Eh 🎁</button>
+      </div>
+    </section>
+
+    <!-- STEP 1: BIRTHDAY DATE VERIFICATION (Feature #5) -->
+    <section class="card step" id="step-1">
+      <div class="cute-tag">🔒 Secret Gate</div>
+      <h2 class="title-serif">ကိုယ့်အချစ်လေးပဲ ဝင်ခွင့်ရှိတယ်နော် 💜</h2>
+      <p class="subtitle">Pick the date of our very first date to unlock the memories. 💕</p>
+
+      <div class="date-picker-group">
+        <div class="input-col">
+          <label for="birthMonth">Month</label>
+          <select id="birthMonth">
+            <option value="">Select Month</option>
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+          </select>
+        </div>
+        <div class="input-col">
+          <label for="birthDay">Day</label>
+          <input type="number" id="birthDay" min="1" max="31" placeholder="DD" />
+        </div>
+        <div class="input-col">
+          <label for="firstYear">Year</label>
+          <input type="number" id="firstYear" placeholder="YYYY" />
+        </div>
+      </div>
+
+      <p class="feedback-msg" id="dateFeedback"></p>
+      <button class="btn btn-primary" id="verifyDateBtn">Unlock Next Chapter ✨</button>
+    </section>
+
+    <!-- STEP 2: MINI QUIZ "HOW WELL DO YOU KNOW US?" (Feature #10) -->
+    <section class="card step" id="step-2">
+      <div class="cute-tag">🎀 Cute Mini Quiz</div>
+      <h2 class="title-serif" id="quizQuestion">Loading question...</h2>
+      <p class="subtitle" id="quizProgress">Question 1 of 3</p>
+      <div class="quiz-options" id="quizOptions"></div>
+      <p class="feedback-msg" id="quizFeedback"></p>
+    </section>
+
+    <!-- STEP 3: POLAROID PHOTO GALLERY (Feature #6) -->
+    <section class="card step" id="step-3">
+      <div class="cute-tag">📸 Our Memories</div>
+      <h2 class="title-serif">Little Moments I Adore</h2>
+      <p class="subtitle">Tap any Polaroid to flip it and read my note. Tap 🔍 to view full size!</p>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+
+      <button class="btn btn-primary" id="toLetterBtn">Read My Letter 💌</button>
+    </section>
+
+    <!-- STEP 4: ENVELOPE & LOVE LETTER + SCRATCH CARD (Features #4 & #7) -->
+    <section class="card step" id="step-4">
+      <div class="cute-tag">💌 From My Heart</div>
+      <h2 class="title-serif">A Letter For You</h2>
+
+      <!-- Animated Envelope -->
+      <div class="envelope-stage" id="envelopeStage">
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-pocket"></div>
+          <div class="envelope-letter">
+            <span class="letter-heart">💖</span>
+            <p>Tap to open</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revealed Letter Paper -->
+      <div class="letter-paper hidden" id="letterPaper">
+        <p class="typed-text" id="typedLetter"></p>
+        <div class="letter-actions">
+          <button class="btn btn-ghost" id="skipTypingBtn">Read All</button>
+        </div>
+
+        <!-- Scratch Card Bonus (Feature #4) -->
+        <div class="scratch-section">
+          <p class="scratch-hint">✨ Scratch the pink card below for a tiny secret!</p>
+          <div class="scratch-box">
+            <div class="scratch-hidden-text" id="scratchMessage">You are my favorite person in the whole universe! 🥰</div>
+            <canvas id="scratchCanvas" width="280" height="80"></canvas>
+          </div>
+        </div>
+
+        <!-- Cute Love Note Jar (Feature #4 bonus) -->
+        <div class="jar-section">
+          <button class="btn btn-secondary" id="jarBtn">Pull a Bible Verse for You 🫙</button>
+          <p class="jar-note hidden" id="jarNote"></p>
+        </div>
+
+        <button class="btn btn-primary" id="toVideoBtn">ဖယောင်းတိုင်မှုတ်ရအောင် 🎂</button>
+      </div>
+    </section>
+
+    <!-- STEP 5: LOCAL BIRTHDAY VIDEO -->
+    <section class="card step" id="step-5">
+      <div class="cute-tag">🎬 Special Screening</div>
+      <h2 class="title-serif">Made Just For You</h2>
+      <p class="subtitle">Grab a cozy pillow, press play, and enjoy this little video.</p>
+
+      
+
+      <button class="btn btn-primary" id="toFinalBtn">One Last Surprise... 🎂</button>
+    </section>
+
+    <!-- STEP 6: FINAL CELEBRATION, CAKE, COUPONS & SECRET NOTE (Features #2, #9, #12) -->
+    <section class="card step" id="step-6">
+      <div class="cute-tag">🎉 Make a Wish</div>
+      <h2 class="title-script">Happy Birthday, Eh!</h2>
+      <p class="subtitle" id="cakeInstruction">Tap the candles (or use your mic!) to blow them out ✨</p>
+
+      <!-- Animated Cute Cake with Candles (Feature #2) -->
+      <div class="cake-stage" id="cakeStage">
+        <div class="cake">
+          <div class="candles" id="candlesContainer">
+            <div class="candle" data-lit="true"><div class="flame"></div></div>
+            <div class="candle" data-lit="true"><div class="flame"></div></div>
+            <div class="candle" data-lit="true"><div class="flame"></div></div>
+          </div>
+          <div class="cake-icing"></div>
+          <div class="cake-layer-top"></div>
+          <div class="cake-layer-bottom"></div>
+          <div class="cake-plate"></div>
+        </div>
+      </div>
+
+      <div class="cake-controls">
+        <button class="btn btn-secondary" id="micBlowBtn">🎤 Blow with Microphone</button>
+        <button class="btn btn-ghost" id="relightBtn">Relight Candles 🔥</button>
+      </div>
+
+      <!-- Revealed After Blowing Out Candles -->
+      <div class="final-surprise hidden" id="finalSurprise">
+        <div class="surprise-banner">
+          <h3>Your Wish Is Sent To The Stars! 🌟</h3>
+          <p id="finalWishText"></p>
+        </div>
+
+        <!-- Redeemable Digital Birthday Coupons (Feature #9) -->
+        <h3 class="section-mini-title hidden">🎟️ Your Birthday Coupons</h3>
+        <p class="subtitle small hidden">Tap any coupon to claim it—screenshot your favorites! 💕</p>
+        <div class="coupons-grid hidden" id="couponsGrid"></div>
+
+        <!-- Secret Locked "Open When..." Note (Feature #12) -->
+        <div class="secret-note-area hidden">
+          <button class="btn btn-primary" id="secretNoteBtn">🔐 Open Secret Note for Tonight</button>
+        </div>
+
+        <div class="video-frame">
+        <video id="birthdayVideo" controls playsinline preload="metadata">
+          <source src="assets/German Breakfast Vocabulary.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+        <button class="btn btn-ghost" id="replayBtn">↺ Replay Our Journey</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal for Photos -->
+  <div class="modal-overlay hidden" id="lightboxModal">
+    <div class="modal-content lightbox-content">
+      <button class="modal-close" id="closeLightbox">✕</button>
+      <img id="lightboxImg" src="" alt="Memory Photo" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Secret Note Modal (Feature #12) -->
+  <div class="modal-overlay hidden" id="secretModal">
+    <div class="modal-content secret-modal-card">
+      <button class="modal-close" id="closeSecretModal">✕</button>
+      <div class="secret-emoji">🌙💌</div>
+      <h3 class="title-script">Open When Tonight Comes</h3>
+      <p id="secretNoteText"></p>
+      <button class="btn btn-primary" id="closeSecretBtn">Can't Wait! 🥰💜</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
